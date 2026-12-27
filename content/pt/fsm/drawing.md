@@ -1,4 +1,4 @@
-# Referência de FSM — drawing
+# Referência de FSM - drawing
 
 Máquinas de estado finito declaradas por `drawing` em `infobim`.
 
@@ -7,7 +7,7 @@ Máquinas de estado finito declaradas por `drawing` em `infobim`.
 
 | Nome | Descrição |
 | --- | --- |
-| [`StandardDrawingViewDiscovery`](#fsm-standarddrawingviewdiscovery) | Statechart for discovering the Drawing Views of a sheet, extracting each one into a DXF of its own. |
+| [`StandardDrawingViewDiscovery`](#fsm-standarddrawingviewdiscovery) | Statechart for discovering the Drawing Views of a sheet. |
 | [`StandardInfoBIMDwgToDxf`](#fsm-standardinfobimdwgtodxf) | Converte o arquivo DWG solicitado em um payload DXF armazenado no dataset reservado InfoBIM do projeto. |
 
 </div>
@@ -21,7 +21,7 @@ Máquinas de estado finito declaradas por `drawing` em `infobim`.
 
 <div class="cli-reference-label">Descrição</div>
 
-Statechart for discovering the Drawing Views of a sheet, extracting each one into a DXF of its own.
+Statechart for discovering the Drawing Views of a sheet.
 
 
 <div class="cli-reference-label">Estados</div>
@@ -54,7 +54,7 @@ Viewports da Prancha Descobertos
 <span class="fsm-reference-description">A prancha foi carregada e as regioes mostradas pelos seus viewports abriram os candidatos a vista.</span>
 
 
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/storage/plugin/capability/transformation/single_file_metadata_extracted.py`, `src/ontobdc/storage/plugin/capability/transformation/single_file_metadata_extracted.py`, `src/infobim/drawing/plugin/capability/loader/sheet_entities.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_viewports_discovered.py`</span>
+<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/storage/plugin/capability/transformation/single_file_metadata_extracted.py`, `src/infobim/drawing/plugin/capability/transformation/converted_dxf_saved.py`, `src/ontobdc/storage/plugin/capability/transformation/single_file_metadata_extracted.py`, `src/infobim/drawing/plugin/capability/loader/sheet_entities.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_viewports_discovered.py`, `src/ontobdc/storage/plugin/capability/transformation/single_file_metadata_extracted.py`, `src/ontobdc/storage/plugin/capability/transformation/single_file_metadata_extracted.py`, `src/infobim/drawing/plugin/capability/loader/sheet_entities.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_viewports_discovered.py`</span>
 
 
 </div>
@@ -72,7 +72,7 @@ Titulos das Vistas Resolvidos
 <span class="fsm-reference-description">Os titulos e escalas escritos na prancha foram atribuidos aos candidatos.</span>
 
 
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_titles_resolved.py`</span>
+<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_titles_resolved.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_view_titles_resolved.py`</span>
 
 
 </div>
@@ -90,7 +90,7 @@ Molduras das Vistas Detectadas
 <span class="fsm-reference-description">As molduras desenhadas em volta das vistas delimitaram os candidatos.</span>
 
 
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_frames_detected.py`</span>
+<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_frames_detected.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_view_frames_detected.py`</span>
 
 
 </div>
@@ -108,7 +108,7 @@ Referencias das Vistas Detectadas
 <span class="fsm-reference-description">Rotulos de corte, bolhas de detalhe e marcas de vista foram associados aos candidatos.</span>
 
 
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_references_detected.py`</span>
+<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_references_detected.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_view_references_detected.py`</span>
 
 
 </div>
@@ -126,7 +126,7 @@ Agrupamentos das Vistas Detectados
 <span class="fsm-reference-description">Agrupamentos espaciais delimitaram o que a evidencia explicita nao delimitou.</span>
 
 
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_clusters_detected.py`</span>
+<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_clusters_detected.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_view_clusters_detected.py`</span>
 
 
 </div>
@@ -144,25 +144,7 @@ Vistas Classificadas
 <span class="fsm-reference-description">Cada candidato delimitado virou uma vista classificada.</span>
 
 
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_views_classified.py`</span>
-
-
-</div>
-
-<span class="fsm-reference-arrow">↓</span>
-
-
-
-<div class="fsm-reference-state" markdown="1">
-
-Vistas Extraidas
-
-<span class="fsm-reference-value">`__drawing_views_extracted__`</span>
-
-<span class="fsm-reference-description">Cada vista foi gravada em um DXF proprio dentro do projeto.</span>
-
-
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_views_extracted.py`</span>
+<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_views_classified.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_views_classified.py`</span>
 
 
 </div>
@@ -180,7 +162,7 @@ Relacoes das Vistas Modeladas <span class="fsm-reference-final">final</span>
 <span class="fsm-reference-description">A prancha e suas vistas estao modeladas como documentos e links ICDD e como entidades de apresentacao OntoSTEP, conformes ao SHACL.</span>
 
 
-<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_relationships_modeled.py`</span>
+<span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/drawing/plugin/capability/transformation/drawing_view_relationships_modeled.py`, `src/infobim/drawing/plugin/capability/transformation/drawing_view_relationships_modeled.py`</span>
 
 
 </div>

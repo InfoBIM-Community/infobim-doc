@@ -1,25 +1,82 @@
-# Documentación InfoBIM
+---
+hide:
+  - toc
+---
 
-**Información de construcción conectada mediante semántica.**
+<div class="ib-hero" markdown>
 
-InfoBIM es la interfaz de línea de comandos OpenBIM del ecosistema OntoBDC. Organiza modelos IFC, dibujos DXF/DWG, PDF, imágenes y hojas de cálculo en proyectos descritos por un grafo semántico. Los archivos conservan sus formatos originales.
+<img src="../assets/images/logo-system.png" alt="InfoBIM" width="96">
 
-## Explore la documentación
+# Documentación de InfoBIM
 
-- [Primeros pasos](getting-started.md): instale InfoBIM y cree su primer proyecto.
-- [Referencia CLI](cli.md): consulte los comandos de proyectos y modelos IFC.
+Los archivos de todos los proyectistas en un solo proyecto: modelos IFC, planos, PDFs, fotos y planillas, sin cambiar su formato.
 
-## Conceptos principales
+</div>
 
-| Concepto | Responsabilidad |
-| --- | --- |
-| Raíz de almacenamiento | Carpeta inicializada con `infobim init`; mantiene el índice de proyectos. |
-| Proyecto | Contenedor OntoBDC con el dataset reservado `.__infobim__/` y una declaración IfcProject. |
-| Identidad | GlobalId de IfcProject, utilizado para identificar el proyecto. |
-| Actualización | `project --refresh` reconcilia los archivos y metadatos del proyecto. |
+## Elija cómo usarlo
 
-## Ecosistema
+<div class="grid cards" markdown>
 
-OntoBDC proporciona almacenamiento, contenedores, datasets, manifiestos y verificaciones de integridad. InfoBIM añade las reglas de IFC y buildingSMART. Las ontologías proceden del paquete BrasidataCenter. La misma CLI también se ejecuta en el navegador mediante Pyodide en databim.tech.
+-   **En línea**
 
-Utilice el selector del encabezado para cambiar el idioma y el botón de tema para alternar entre los modos claro y oscuro.
+    ---
+
+    En la plataforma en línea, con el proyecto guardado en el servidor.
+
+    [Usar en línea →](guides/cloud.md)
+
+-   **En el navegador, local**
+
+    ---
+
+    Los archivos quedan en su computadora; nada se envía.
+
+    [Usar en local →](guides/browser.md)
+
+-   **Línea de comandos**
+
+    ---
+
+    El paquete `infobim`, para automatizar.
+
+    [Instalar →](quickstart/installation.md)
+
+-   **Google Colab**
+
+    ---
+
+    Pruébelo sin instalar nada en su máquina.
+
+    [Abrir el notebook →](guides/colab.md)
+
+</div>
+
+## Documentación
+
+<div class="grid cards" markdown>
+
+-   **Inicio rápido**
+
+    ---
+
+    De cero al primer proyecto.
+
+    [Empezar →](quickstart/introduction.md)
+
+-   **Guías**
+
+    ---
+
+    Modelos IFC, planos, federación, clasificación y anotaciones.
+
+    [Ver las guías →](guides/ifc.md)
+
+-   **Referencia**
+
+    ---
+
+    Todos los comandos, módulos y máquinas de estado.
+
+    [Consultar →](cli.md)
+
+</div>

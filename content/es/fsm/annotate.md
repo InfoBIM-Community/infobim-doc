@@ -1,16 +1,18 @@
-# FSM reference — annotation
+# Referencia de FSM - annotate
 
-Finite-state machines declared by `annotation` in `infobim`.
+Máquinas de estados finitos declaradas por `annotate` en `infobim`.
 
 
 === "FSM"
 
     <div class="fsm-reference-index" markdown="1">
 
-    | Name | Description |
+    | Nombre | Descripción |
     | --- | --- |
     | [`StandardAnnotationCreationFromPoint`](#fsm-standardannotationcreationfrompoint) | Identify the type of an annotation, then create annotations of that type at points picked on a drawing. |
     | [`StandardAnnotationExportToExcel`](#fsm-standardannotationexporttoexcel) | Export the annotations of one type to an Excel workbook that embeds the reduced photos they refer to. |
+    | [`StandardAnnotationGeometrySave`](#fsm-standardannotationgeometrysave) | Understand the request of a shape, make the shape into geometries and keep them on the annotation. |
+    | [`StandardAnnotationViewSave`](#fsm-standardannotationviewsave) | Understand the request of a view, check the picture and keep it beside the annotation. |
 
     </div>
 
@@ -21,12 +23,12 @@ Finite-state machines declared by `annotation` in `infobim`.
 
     <div class="fsm-reference-title" markdown="1">Annotation Creation from Point</div>
 
-    <div class="cli-reference-label">Description</div>
+    <div class="cli-reference-label">Descripción</div>
 
     Identify the type of an annotation, then create annotations of that type at points picked on a drawing.
 
 
-    <div class="cli-reference-label">States</div>
+    <div class="cli-reference-label">Estados</div>
 
     <div class="fsm-reference-states" markdown="1">
 
@@ -56,7 +58,7 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The type of the annotation to create has been identified.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/annotation_type_identified.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/transformation/annotation_type_identified.py`</span>
 
 
     </div>
@@ -92,7 +94,7 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The requested drawing, converted from DWG when needed, has been loaded as the original DXF document.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/drawable_documents_loaded.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/drawable_documents_loaded.py`</span>
 
 
     </div>
@@ -110,7 +112,7 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The loaded drawing has been opened in a 2D viewer window that stays open for the point capture.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/drawable_file_viewer_opened.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/drawable_file_viewer_opened.py`</span>
 
 
     </div>
@@ -128,7 +130,7 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The points at which the annotations are placed have been picked on the open viewer window, in click order.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/points_captured.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/points_captured.py`</span>
 
 
     </div>
@@ -146,7 +148,7 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The title, the text and the author of the annotations have been filled in by the person who picked the points.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/annotation_details_filled.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/annotation_details_filled.py`</span>
 
 
     </div>
@@ -164,7 +166,7 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">Annotations of the identified type have been created at the captured points.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/annotations_created.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/transformation/annotations_created.py`</span>
 
 
     </div>
@@ -181,12 +183,12 @@ Finite-state machines declared by `annotation` in `infobim`.
 
     <div class="fsm-reference-title" markdown="1">Annotation Export to Excel</div>
 
-    <div class="cli-reference-label">Description</div>
+    <div class="cli-reference-label">Descripción</div>
 
     Export the annotations of one type to an Excel workbook that embeds the reduced photos they refer to.
 
 
-    <div class="cli-reference-label">States</div>
+    <div class="cli-reference-label">Estados</div>
 
     <div class="fsm-reference-states" markdown="1">
 
@@ -216,8 +218,6 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The annotation type to export and the container that keeps its annotations have been identified.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/export_scope_identified.py`</span>
-
 
     </div>
 
@@ -233,8 +233,6 @@ Finite-state machines declared by `annotation` in `infobim`.
 
     <span class="fsm-reference-description">The annotations of the identified type have been read from the container and numbered.</span>
 
-
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/annotations_collected.py`</span>
 
 
     </div>
@@ -252,8 +250,6 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The images among the files each annotation refers to have been found in the container and numbered.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/photos_collected.py`</span>
-
 
     </div>
 
@@ -269,8 +265,6 @@ Finite-state machines declared by `annotation` in `infobim`.
 
     <span class="fsm-reference-description">Each photo has been reduced to a lighter image to be embedded in the workbook.</span>
 
-
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/photos_downsampled.py`</span>
 
 
     </div>
@@ -288,8 +282,6 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The workbook with the index of annotations, the photo archive and the carousel of each item has been built.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/workbook_built.py`</span>
-
 
     </div>
 
@@ -306,7 +298,153 @@ Finite-state machines declared by `annotation` in `infobim`.
     <span class="fsm-reference-description">The workbook has been saved and is ready to be received.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/workbook_saved.py`</span>
+
+    </div>
+
+
+
+    </div>
+
+    </div>
+
+    <div class="fsm-reference-machine" markdown="1">
+
+    ### `StandardAnnotationGeometrySave` { #fsm-standardannotationgeometrysave }
+
+    <div class="fsm-reference-title" markdown="1">Annotation Geometry Save</div>
+
+    <div class="cli-reference-label">Descripción</div>
+
+    Understand the request of a shape, make the shape into geometries and keep them on the annotation.
+
+
+    <div class="cli-reference-label">Estados</div>
+
+    <div class="fsm-reference-states" markdown="1">
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Undefined
+
+    <span class="fsm-reference-value">`__undefined__`</span>
+
+    <span class="fsm-reference-description">Initial state before the request is understood.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Geometry Requested
+
+    <span class="fsm-reference-value">`__geometry_requested__`</span>
+
+    <span class="fsm-reference-description">The annotation, the shape, its arguments and how it is drawn are known and valid.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Geometry Generated
+
+    <span class="fsm-reference-value">`__geometry_generated__`</span>
+
+    <span class="fsm-reference-description">The shape was made into the well-known text of its geometries.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Geometry Saved <span class="fsm-reference-final">final</span>
+
+    <span class="fsm-reference-value">`__geometry_saved__`</span>
+
+    <span class="fsm-reference-description">The geometries are kept on the annotation, after the ones it had.</span>
+
+
+
+    </div>
+
+
+
+    </div>
+
+    </div>
+
+    <div class="fsm-reference-machine" markdown="1">
+
+    ### `StandardAnnotationViewSave` { #fsm-standardannotationviewsave }
+
+    <div class="fsm-reference-title" markdown="1">Annotation View Save</div>
+
+    <div class="cli-reference-label">Descripción</div>
+
+    Understand the request of a view, check the picture and keep it beside the annotation.
+
+
+    <div class="cli-reference-label">Estados</div>
+
+    <div class="fsm-reference-states" markdown="1">
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Undefined
+
+    <span class="fsm-reference-value">`__undefined__`</span>
+
+    <span class="fsm-reference-description">Initial state before the request is understood.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    View Requested
+
+    <span class="fsm-reference-value">`__view_requested__`</span>
+
+    <span class="fsm-reference-description">The annotation exists and the picture is one the application keeps.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    View Saved <span class="fsm-reference-final">final</span>
+
+    <span class="fsm-reference-value">`__view_saved__`</span>
+
+    <span class="fsm-reference-description">The picture is kept beside the annotation, named by its global id.</span>
+
 
 
     </div>
@@ -318,11 +456,11 @@ Finite-state machines declared by `annotation` in `infobim`.
     </div>
 
 
-=== "Chains"
+=== "Cadenas"
 
     <div class="fsm-reference-index" markdown="1">
 
-    | Name | Description |
+    | Nombre | Descripción |
     | --- | --- |
     | [`AnnotationDetailsChain`](#fsm-annotationdetailschain) | Fallback chain run by ANNOTATION\_DETAILS\_FILLED when the context maps no capability to the file's MIME type. The complete topology is declared here: the root is parallel and each region is one responsibility, named by the ID of the AnnotationDetailsChainSupport capability it runs. The worker only interprets this file; it never adds, removes or renames states or regions. ontobdc currently ships no capability implementing AnnotationDetailsChainSupport, so the chain declares no responsibility region. A responsibility is declared as one region of this shape: - name: &lt;responsibility&gt; initial: &lt;responsibility&gt;\_pending states: - name: &lt;responsibility&gt;\_pending transitions: - target: &lt;responsibility&gt;\_completed guard: worker.can\_handle('&lt;capability id&gt;') action: worker.execute\_responsibility('&lt;capability id&gt;') - target: &lt;responsibility&gt;\_completed guard: not worker.can\_handle('&lt;capability id&gt;') - name: &lt;responsibility&gt;\_completed type: final |
     | [`DrawableDocumentsChain`](#fsm-drawabledocumentschain) | Fallback chain run by DRAWABLE\_DOCUMENTS\_LOADED when the context maps no capability to the file's MIME type. The complete topology is declared here: the root is parallel and each region is one responsibility, named by the ID of the DrawableDocumentChainSupport capability it runs. The worker only interprets this file; it never adds, removes or renames states or regions. ontobdc currently ships no capability implementing DrawableDocumentChainSupport, so the chain declares no responsibility region. A responsibility is declared as one region of this shape: - name: &lt;responsibility&gt; initial: &lt;responsibility&gt;\_pending states: - name: &lt;responsibility&gt;\_pending transitions: - target: &lt;responsibility&gt;\_completed guard: worker.can\_handle('&lt;capability id&gt;') action: worker.execute\_responsibility('&lt;capability id&gt;') - target: &lt;responsibility&gt;\_completed guard: not worker.can\_handle('&lt;capability id&gt;') - name: &lt;responsibility&gt;\_completed type: final |
@@ -338,7 +476,7 @@ Finite-state machines declared by `annotation` in `infobim`.
 
 
 
-    <div class="cli-reference-label">Description</div>
+    <div class="cli-reference-label">Descripción</div>
 
     Fallback chain run by ANNOTATION\_DETAILS\_FILLED when the context maps no capability to the file's MIME type. The complete topology is declared here: the root is parallel and each region is one responsibility, named by the ID of the AnnotationDetailsChainSupport capability it runs. The worker only interprets this file; it never adds, removes or renames states or regions. ontobdc currently ships no capability implementing AnnotationDetailsChainSupport, so the chain declares no responsibility region. A responsibility is declared as one region of this shape: - name: &lt;responsibility&gt; initial: &lt;responsibility&gt;\_pending states: - name: &lt;responsibility&gt;\_pending transitions: - target: &lt;responsibility&gt;\_completed guard: worker.can\_handle('&lt;capability id&gt;') action: worker.execute\_responsibility('&lt;capability id&gt;') - target: &lt;responsibility&gt;\_completed guard: not worker.can\_handle('&lt;capability id&gt;') - name: &lt;responsibility&gt;\_completed type: final
 
@@ -351,7 +489,7 @@ Finite-state machines declared by `annotation` in `infobim`.
 
 
 
-    <div class="cli-reference-label">Description</div>
+    <div class="cli-reference-label">Descripción</div>
 
     Fallback chain run by DRAWABLE\_DOCUMENTS\_LOADED when the context maps no capability to the file's MIME type. The complete topology is declared here: the root is parallel and each region is one responsibility, named by the ID of the DrawableDocumentChainSupport capability it runs. The worker only interprets this file; it never adds, removes or renames states or regions. ontobdc currently ships no capability implementing DrawableDocumentChainSupport, so the chain declares no responsibility region. A responsibility is declared as one region of this shape: - name: &lt;responsibility&gt; initial: &lt;responsibility&gt;\_pending states: - name: &lt;responsibility&gt;\_pending transitions: - target: &lt;responsibility&gt;\_completed guard: worker.can\_handle('&lt;capability id&gt;') action: worker.execute\_responsibility('&lt;capability id&gt;') - target: &lt;responsibility&gt;\_completed guard: not worker.can\_handle('&lt;capability id&gt;') - name: &lt;responsibility&gt;\_completed type: final
 
@@ -364,7 +502,7 @@ Finite-state machines declared by `annotation` in `infobim`.
 
 
 
-    <div class="cli-reference-label">Description</div>
+    <div class="cli-reference-label">Descripción</div>
 
     Fallback chain run by DRAWABLE\_FILE\_VIEWER\_OPENED when the context maps no capability to the file's MIME type. The complete topology is declared here: the root is parallel and each region is one responsibility, named by the ID of the DrawableFileViewerChainSupport capability it runs. The worker only interprets this file; it never adds, removes or renames states or regions. ontobdc currently ships no capability implementing DrawableFileViewerChainSupport, so the chain declares no responsibility region. A responsibility is declared as one region of this shape: - name: &lt;responsibility&gt; initial: &lt;responsibility&gt;\_pending states: - name: &lt;responsibility&gt;\_pending transitions: - target: &lt;responsibility&gt;\_completed guard: worker.can\_handle('&lt;capability id&gt;') action: worker.execute\_responsibility('&lt;capability id&gt;') - target: &lt;responsibility&gt;\_completed guard: not worker.can\_handle('&lt;capability id&gt;') - name: &lt;responsibility&gt;\_completed type: final
 
@@ -377,7 +515,7 @@ Finite-state machines declared by `annotation` in `infobim`.
 
 
 
-    <div class="cli-reference-label">Description</div>
+    <div class="cli-reference-label">Descripción</div>
 
     Fallback chain run by POINTS\_CAPTURED when the context maps no capability to the file's MIME type. The complete topology is declared here: the root is parallel and each region is one responsibility, named by the ID of the PointsCapturedChainSupport capability it runs. The worker only interprets this file; it never adds, removes or renames states or regions. ontobdc currently ships no capability implementing PointsCapturedChainSupport, so the chain declares no responsibility region. A responsibility is declared as one region of this shape: - name: &lt;responsibility&gt; initial: &lt;responsibility&gt;\_pending states: - name: &lt;responsibility&gt;\_pending transitions: - target: &lt;responsibility&gt;\_completed guard: worker.can\_handle('&lt;capability id&gt;') action: worker.execute\_responsibility('&lt;capability id&gt;') - target: &lt;responsibility&gt;\_completed guard: not worker.can\_handle('&lt;capability id&gt;') - name: &lt;responsibility&gt;\_completed type: final
 

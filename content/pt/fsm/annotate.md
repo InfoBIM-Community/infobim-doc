@@ -1,6 +1,6 @@
-# Referência de FSM — annotation
+# Referência de FSM - annotate
 
-Máquinas de estado finito declaradas por `annotation` em `infobim`.
+Máquinas de estado finito declaradas por `annotate` em `infobim`.
 
 
 === "FSM"
@@ -11,6 +11,8 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     | --- | --- |
     | [`StandardAnnotationCreationFromPoint`](#fsm-standardannotationcreationfrompoint) | Identifica o tipo de uma anotacao e cria anotacoes desse tipo em pontos escolhidos sobre um desenho. |
     | [`StandardAnnotationExportToExcel`](#fsm-standardannotationexporttoexcel) | Exporta as anotacoes de um tipo para uma planilha Excel que embute as fotos reduzidas a que elas se referem. |
+    | [`StandardAnnotationGeometrySave`](#fsm-standardannotationgeometrysave) | Entende o pedido de uma forma, transforma a forma em geometrias e as guarda na anotacao. |
+    | [`StandardAnnotationViewSave`](#fsm-standardannotationviewsave) | Entende o pedido de uma visao, confere a imagem e a guarda junto da anotacao. |
 
     </div>
 
@@ -56,7 +58,7 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">O tipo da anotacao a ser criada foi identificado.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/annotation_type_identified.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/transformation/annotation_type_identified.py`</span>
 
 
     </div>
@@ -92,7 +94,7 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">O desenho solicitado, convertido de DWG quando necessario, foi carregado como documento DXF original.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/drawable_documents_loaded.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/drawable_documents_loaded.py`</span>
 
 
     </div>
@@ -110,7 +112,7 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">O desenho carregado foi aberto em uma janela do visualizador 2D que permanece aberta para a captura de pontos.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/drawable_file_viewer_opened.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/drawable_file_viewer_opened.py`</span>
 
 
     </div>
@@ -128,7 +130,7 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">Os pontos nos quais as anotacoes sao posicionadas foram escolhidos na janela aberta do visualizador, na ordem dos cliques.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/points_captured.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/points_captured.py`</span>
 
 
     </div>
@@ -146,7 +148,7 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">O titulo, o texto e o autor das anotacoes foram preenchidos por quem escolheu os pontos.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/loader/annotation_details_filled.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/loader/annotation_details_filled.py`</span>
 
 
     </div>
@@ -164,7 +166,7 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">Anotacoes do tipo identificado foram criadas nos pontos capturados.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/annotations_created.py`</span>
+    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotate/plugin/capability/transformation/annotations_created.py`</span>
 
 
     </div>
@@ -216,8 +218,6 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">O tipo de anotacao a exportar e o container que guarda suas anotacoes foram identificados.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/export_scope_identified.py`</span>
-
 
     </div>
 
@@ -233,8 +233,6 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
 
     <span class="fsm-reference-description">As anotacoes do tipo identificado foram lidas do container e numeradas.</span>
 
-
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/annotations_collected.py`</span>
 
 
     </div>
@@ -252,8 +250,6 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">As imagens entre os arquivos a que cada anotacao se refere foram encontradas no container e numeradas.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/photos_collected.py`</span>
-
 
     </div>
 
@@ -269,8 +265,6 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
 
     <span class="fsm-reference-description">Cada foto foi reduzida a uma imagem mais leve para ser embutida na planilha.</span>
 
-
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/photos_downsampled.py`</span>
 
 
     </div>
@@ -288,8 +282,6 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">A planilha com o indice de anotacoes, o acervo de fotos e o carrossel de cada item foi construida.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/workbook_built.py`</span>
-
 
     </div>
 
@@ -306,7 +298,153 @@ Máquinas de estado finito declaradas por `annotation` em `infobim`.
     <span class="fsm-reference-description">A planilha foi salva e esta pronta para ser recebida.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/ontobdc/annotation/plugin/capability/transformation/workbook_saved.py`</span>
+
+    </div>
+
+
+
+    </div>
+
+    </div>
+
+    <div class="fsm-reference-machine" markdown="1">
+
+    ### `StandardAnnotationGeometrySave` { #fsm-standardannotationgeometrysave }
+
+    <div class="fsm-reference-title" markdown="1">Gravacao da Geometria da Anotacao</div>
+
+    <div class="cli-reference-label">Descrição</div>
+
+    Entende o pedido de uma forma, transforma a forma em geometrias e as guarda na anotacao.
+
+
+    <div class="cli-reference-label">Estados</div>
+
+    <div class="fsm-reference-states" markdown="1">
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Indefinido
+
+    <span class="fsm-reference-value">`__undefined__`</span>
+
+    <span class="fsm-reference-description">Estado inicial antes de o pedido ser entendido.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Geometria Solicitada
+
+    <span class="fsm-reference-value">`__geometry_requested__`</span>
+
+    <span class="fsm-reference-description">A anotacao, a forma, seus argumentos e como ela e desenhada sao conhecidos e validos.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Geometria Gerada
+
+    <span class="fsm-reference-value">`__geometry_generated__`</span>
+
+    <span class="fsm-reference-description">A forma foi transformada no well-known text de suas geometrias.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Geometria Gravada <span class="fsm-reference-final">final</span>
+
+    <span class="fsm-reference-value">`__geometry_saved__`</span>
+
+    <span class="fsm-reference-description">As geometrias estao guardadas na anotacao, depois das que ela tinha.</span>
+
+
+
+    </div>
+
+
+
+    </div>
+
+    </div>
+
+    <div class="fsm-reference-machine" markdown="1">
+
+    ### `StandardAnnotationViewSave` { #fsm-standardannotationviewsave }
+
+    <div class="fsm-reference-title" markdown="1">Gravacao da Visao da Anotacao</div>
+
+    <div class="cli-reference-label">Descrição</div>
+
+    Entende o pedido de uma visao, confere a imagem e a guarda junto da anotacao.
+
+
+    <div class="cli-reference-label">Estados</div>
+
+    <div class="fsm-reference-states" markdown="1">
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Indefinido
+
+    <span class="fsm-reference-value">`__undefined__`</span>
+
+    <span class="fsm-reference-description">Estado inicial antes de o pedido ser entendido.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Visao Solicitada
+
+    <span class="fsm-reference-value">`__view_requested__`</span>
+
+    <span class="fsm-reference-description">A anotacao existe e a imagem e uma que a aplicacao guarda.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Visao Gravada <span class="fsm-reference-final">final</span>
+
+    <span class="fsm-reference-value">`__view_saved__`</span>
+
+    <span class="fsm-reference-description">A imagem esta guardada junto da anotacao, com o global id dela como nome.</span>
+
 
 
     </div>

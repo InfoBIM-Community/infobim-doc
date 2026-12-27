@@ -1,25 +1,82 @@
+---
+hide:
+  - toc
+---
+
+<div class="ib-hero" markdown>
+
+<img src="../assets/images/logo-system.png" alt="InfoBIM" width="96">
+
 # InfoBIM documentation
 
-**Building information connected through semantics.**
+Every designer's files in one project: IFC models, drawings, PDFs, photos and spreadsheets, without changing their formats.
 
-InfoBIM is the OpenBIM command line interface of the OntoBDC ecosystem. It organizes IFC models, DXF/DWG drawings, PDFs, images and spreadsheets into projects described by a semantic graph. Files remain in their original formats.
+</div>
 
-## Explore the documentation
+## Choose how to use it
 
-- [Getting started](getting-started.md): install InfoBIM and create your first project.
-- [CLI reference](cli.md): explore project and IFC model commands.
+<div class="grid cards" markdown>
 
-## Core concepts
+-   **Online**
 
-| Concept | Responsibility |
-| --- | --- |
-| Storage root | A folder initialized with `infobim init`; maintains the project index. |
-| Project | An OntoBDC container with the reserved `.__infobim__/` dataset and an IfcProject declaration. |
-| Identity | The IfcProject GlobalId used to identify the project. |
-| Refresh | `project --refresh` reconciles project files and metadata. |
+    ---
 
-## Ecosystem
+    On the online platform, with the project kept at the server.
 
-OntoBDC provides storage, containers, datasets, manifests and health checks. InfoBIM adds IFC and buildingSMART rules. Ontologies come from the BrasidataCenter package. The same CLI also runs in the browser through Pyodide in databim.tech.
+    [Use online →](guides/cloud.md)
 
-Use the header selector to change languages and the theme button to switch between light and dark modes.
+-   **In the browser, locally**
+
+    ---
+
+    Files stay on your computer; nothing is uploaded.
+
+    [Use locally →](guides/browser.md)
+
+-   **Command line**
+
+    ---
+
+    The `infobim` package, for automation.
+
+    [Install →](quickstart/installation.md)
+
+-   **Google Colab**
+
+    ---
+
+    Try it without installing anything on your machine.
+
+    [Open the notebook →](guides/colab.md)
+
+</div>
+
+## Documentation
+
+<div class="grid cards" markdown>
+
+-   **Quickstart**
+
+    ---
+
+    From nothing to your first project.
+
+    [Start →](quickstart/introduction.md)
+
+-   **Guides**
+
+    ---
+
+    IFC models, drawings, federation, classification and annotations.
+
+    [See the guides →](guides/ifc.md)
+
+-   **Reference**
+
+    ---
+
+    Every command, module and state machine.
+
+    [Look up →](cli.md)
+
+</div>

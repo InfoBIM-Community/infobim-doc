@@ -1,0 +1,9 @@
+/* InfoBIM site identity (infobim-web), over the generated extra.css, which `doc --create` rewrites. */
+:root { --md-primary-fg-color: #0a5d86; --md-primary-fg-color--light: #2a7ea8; --md-primary-fg-color--dark: #07344c; --md-accent-fg-color: #0a5d86; }
+[data-md-color-scheme="default"] { --md-default-bg-color: #fffcf8; --md-default-fg-color: #1c2430; --md-typeset-a-color: #0a5d86; --infobim-sidebar: #07344c; --infobim-brand: #0a5d86; --infobim-border: #ddd4c6; --md-code-bg-color: #f3f0e8; }
+[data-md-color-scheme="slate"] { --md-default-bg-color: #101820; --md-typeset-a-color: #8ecff2; --md-accent-fg-color: #8ecff2; --md-code-bg-color: #182430; --infobim-sidebar: #182430; --infobim-brand: #0c3348; --infobim-border: #314556; }
+.ib-hero { text-align: center; margin: 1rem 0 2.5rem; }
+.ib-hero h1 { margin: .4rem 0 .6rem; }
+.md-typeset .grid.cards > ul > li { border-color: var(--infobim-border); border-radius: 12px; }
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--md-typeset-a-color); }
+.md-typeset .md-button--primary { background: #0a5d86; border-color: #0a5d86; color: #fff; }

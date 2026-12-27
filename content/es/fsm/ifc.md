@@ -1,4 +1,4 @@
-# Referencia de FSM — ifc
+# Referencia de FSM - ifc
 
 Máquinas de estados finitos declaradas por `ifc` en `infobim`.
 
@@ -11,7 +11,9 @@ Máquinas de estados finitos declaradas por `ifc` en `infobim`.
     | --- | --- |
     | [`StandardGeometricProductCreate`](#fsm-standardgeometricproductcreate) | Statechart for creating a geometric product in an InfoBIM project's IFC model. |
     | [`StandardGeometricProductDelete`](#fsm-standardgeometricproductdelete) | Statechart for deleting a geometric product (by GlobalId) from an InfoBIM project's IFC model. |
+    | [`StandardInfoBIMIfcClassDescribe`](#fsm-standardinfobimifcclassdescribe) | Statechart for describing an IFC class: the attributes it has and the property sets and quantity sets that apply to it, read from the IFC schema and the templates of the standard. |
     | [`StandardIfcModelCreate`](#fsm-standardifcmodelcreate) | Statechart for creating the IFC model file an InfoBIM project writes its own elements into. |
+    | [`StandardInfoBIMIfcModelHealth`](#fsm-standardinfobimifcmodelhealth) | Statechart for checking the health of an IFC model of an InfoBIM project. |
 
     </div>
 
@@ -294,6 +296,56 @@ Máquinas de estados finitos declaradas por `ifc` en `infobim`.
 
     <div class="fsm-reference-machine" markdown="1">
 
+    ### `StandardInfoBIMIfcClassDescribe` { #fsm-standardinfobimifcclassdescribe }
+
+    <div class="fsm-reference-title" markdown="1">InfoBIM IFC Class Describe</div>
+
+    <div class="cli-reference-label">Descripción</div>
+
+    Statechart for describing an IFC class: the attributes it has and the property sets and quantity sets that apply to it, read from the IFC schema and the templates of the standard.
+
+
+    <div class="cli-reference-label">Estados</div>
+
+    <div class="fsm-reference-states" markdown="1">
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Undefined
+
+    <span class="fsm-reference-value">`__undefined__`</span>
+
+    <span class="fsm-reference-description">Initial state before the class is read in the schema.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    IFC Class Described <span class="fsm-reference-final">final</span>
+
+    <span class="fsm-reference-value">`__ifc_class_described__`</span>
+
+    <span class="fsm-reference-description">The class was read in the schema: its attributes, each with its type and the class that declares it, and the property sets and quantity sets that apply to it, each with its properties.</span>
+
+
+
+    </div>
+
+
+
+    </div>
+
+    </div>
+
+    <div class="fsm-reference-machine" markdown="1">
+
     ### `StandardIfcModelCreate` { #fsm-standardifcmodelcreate }
 
 
@@ -333,8 +385,6 @@ Máquinas de estados finitos declaradas por `ifc` en `infobim`.
     <span class="fsm-reference-description">The IFC model file exists at the path the run names and carries the project's IfcProject.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/ifc/plugin/capability/transformation/ifc_model_file_created.py`</span>
-
 
     </div>
 
@@ -351,7 +401,183 @@ Máquinas de estados finitos declaradas por `ifc` en `infobim`.
     <span class="fsm-reference-description">The project's RO-Crate states the IFC model file.</span>
 
 
-    <span class="fsm-reference-capability"><span class="fsm-reference-capability-label">Capability</span>: `src/infobim/ifc/plugin/capability/transformation/ifc_model_declared.py`</span>
+
+    </div>
+
+
+
+    </div>
+
+    </div>
+
+    <div class="fsm-reference-machine" markdown="1">
+
+    ### `StandardInfoBIMIfcModelHealth` { #fsm-standardinfobimifcmodelhealth }
+
+    <div class="fsm-reference-title" markdown="1">InfoBIM IFC Model Health</div>
+
+    <div class="cli-reference-label">Descripción</div>
+
+    Statechart for checking the health of an IFC model of an InfoBIM project.
+
+
+    <div class="cli-reference-label">Estados</div>
+
+    <div class="fsm-reference-states" markdown="1">
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Undefined
+
+    <span class="fsm-reference-value">`__undefined__`</span>
+
+    <span class="fsm-reference-description">Initial state before the IFC model is looked for.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    IFC Model Found
+
+    <span class="fsm-reference-value">`__ifc_model_found__`</span>
+
+    <span class="fsm-reference-description">The IFC model is a file of the project.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Model declared, writable and readable Checked
+
+    <span class="fsm-reference-value">`__ifc_model_declaration_checked__`</span>
+
+    <span class="fsm-reference-description">The verification «Model declared, writable and readable» was run on the model, and what it found was kept.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    IfcProject in sync with the project Checked
+
+    <span class="fsm-reference-value">`__ifc_project_sync_checked__`</span>
+
+    <span class="fsm-reference-description">The verification «IfcProject in sync with the project» was run on the model, and what it found was kept.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Units Checked
+
+    <span class="fsm-reference-value">`__units_checked__`</span>
+
+    <span class="fsm-reference-description">The verification «Units» was run on the model, and what it found was kept.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Geometric representation context Checked
+
+    <span class="fsm-reference-value">`__geometric_representation_context_checked__`</span>
+
+    <span class="fsm-reference-description">The verification «Geometric representation context» was run on the model, and what it found was kept.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Shape representation contexts Checked
+
+    <span class="fsm-reference-value">`__shape_representation_context_checked__`</span>
+
+    <span class="fsm-reference-description">The verification «Shape representation contexts» was run on the model, and what it found was kept.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Spatial structure Checked
+
+    <span class="fsm-reference-value">`__spatial_structure_checked__`</span>
+
+    <span class="fsm-reference-description">The verification «Spatial structure» was run on the model, and what it found was kept.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    Object placements Checked
+
+    <span class="fsm-reference-value">`__object_placement_checked__`</span>
+
+    <span class="fsm-reference-description">The verification «Object placements» was run on the model, and what it found was kept.</span>
+
+
+
+    </div>
+
+    <span class="fsm-reference-arrow">↓</span>
+
+
+
+    <div class="fsm-reference-state" markdown="1">
+
+    IFC Model Validated <span class="fsm-reference-final">final</span>
+
+    <span class="fsm-reference-value">`__ifc_model_validated__`</span>
+
+    <span class="fsm-reference-description">The IFC model was validated against its schema and the EXPRESS rules of it, and every issue it has was kept, and the report was written to the report dataset.</span>
+
 
 
     </div>

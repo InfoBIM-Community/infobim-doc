@@ -1,4 +1,4 @@
-# Referencia de FSM — cli
+# Referencia de FSM - cli
 
 Máquinas de estados finitos declaradas por `cli` en `infobim`.
 
@@ -34,7 +34,7 @@ Undefined
 
 <span class="fsm-reference-value">`__undefined__`</span>
 
-<span class="fsm-reference-description">Initial state before the InfoBIM serve shortcut is in place.</span>
+<span class="fsm-reference-description">Initial state before the InfoBIM serve shortcut and the Node dependencies are in place.</span>
 
 
 
@@ -46,11 +46,27 @@ Undefined
 
 <div class="fsm-reference-state" markdown="1">
 
-Serve Shortcut Ready <span class="fsm-reference-final">final</span>
+Serve Shortcut Ready
 
 <span class="fsm-reference-value">`__serve_shortcut_ready__`</span>
 
 <span class="fsm-reference-description">The project root holds the InfoBIM-Serve.lnk shortcut, which runs infobim serve from the project folder. Where the platform has no shortcuts there is none to hold.</span>
+
+
+
+</div>
+
+<span class="fsm-reference-arrow">↓</span>
+
+
+
+<div class="fsm-reference-state" markdown="1">
+
+Node Dependencies Ready <span class="fsm-reference-final">final</span>
+
+<span class="fsm-reference-value">`__node_dependencies_ready__`</span>
+
+<span class="fsm-reference-description">The npm packages of InfoBIM's Node scripts, which convert DWG sheets into DXF, are installed.</span>
 
 
 

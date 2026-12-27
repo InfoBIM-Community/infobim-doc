@@ -1,4 +1,4 @@
-# Referência de FSM — cli
+# Referência de FSM - cli
 
 Máquinas de estado finito declaradas por `cli` em `infobim`.
 
@@ -46,11 +46,27 @@ Indefinido
 
 <div class="fsm-reference-state" markdown="1">
 
-Atalho de Serve Pronto <span class="fsm-reference-final">final</span>
+Atalho de Serve Pronto
 
 <span class="fsm-reference-value">`__serve_shortcut_ready__`</span>
 
 <span class="fsm-reference-description">A raiz do projeto contem o atalho InfoBIM-Serve.lnk, que executa infobim serve a partir da pasta do projeto. Onde a plataforma nao tem atalhos, nao ha o que manter.</span>
+
+
+
+</div>
+
+<span class="fsm-reference-arrow">↓</span>
+
+
+
+<div class="fsm-reference-state" markdown="1">
+
+Dependências Node Prontas <span class="fsm-reference-final">final</span>
+
+<span class="fsm-reference-value">`__node_dependencies_ready__`</span>
+
+<span class="fsm-reference-description">Os pacotes npm dos scripts Node do InfoBIM, que convertem pranchas DWG em DXF, estão instalados.</span>
 
 
 
